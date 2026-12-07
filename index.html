@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Venkatesh Babu T G – Java Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0c;--mute:#666b75;--line:#e9e9ec;--soft:#f6f6f7;--org:#f26522;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.08}
+a{color:inherit}
+.mono{font:500 12px "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.wrap{max-width:1160px;margin:auto;padding:0 5vw}
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:8px 12px}
+.bar a{margin-left:10px;color:#fff;font-weight:600;text-underline-offset:3px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:700;text-decoration:none;font-size:18px}
+.links a{margin:0 16px;text-decoration:none;font-size:14.5px;color:#333}
+.links a:hover{color:var(--org)}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid var(--ink);cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{background:var(--org);border-color:var(--org);transform:translateY(-2px)}
+.btn.o{background:#fff;color:var(--ink)}
+.btn.o:hover{color:#fff}
+@media(max-width:760px){.links{display:none}}
+section{padding:96px 0}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;align-items:center;padding:56px 0 30px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(42px,7vw,84px)}
+.hero p{font-size:19px;color:var(--mute);max-width:48ch;margin:22px 0 28px}
+#stage{position:relative;height:min(520px,66vh);cursor:grab}
+#stage canvas{width:100%;height:100%;display:block}
+.legend{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+.legend button{font:500 12.5px Inter,sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.legend button:hover{border-color:var(--ink)}
+.hint{position:absolute;left:0;bottom:6px}
+.flip{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;margin-top:20px}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1;min-width:150px;padding:16px;background:none;border:0;border-right:1px solid var(--line);font:500 14.5px Inter,sans-serif;cursor:pointer;color:var(--mute);position:relative}
+.tabs button:last-child{border-right:0}
+.tabs button.on{color:var(--ink);background:var(--soft)}
+.tabs button.on::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--org);transform-origin:left;animation:fill 6s linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background-image:radial-gradient(#d9d9dd 1px,transparent 1.2px);background-size:14px 14px}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.step{padding:30px 26px;border-right:1px solid var(--line);background:rgba(255,255,255,.88);opacity:0;transform:translateY(12px);animation:up .6s forwards}
+.step:last-child{border-right:0}
+@keyframes up{to{opacity:1;transform:none}}
+.step b{display:block;font-size:19px;letter-spacing:-.02em;margin:6px 0 4px}
+.step span.t{color:var(--mute);font-size:14.5px}
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;margin-top:56px}
+.marq div{display:flex;gap:56px;width:max-content;animation:m 28s linear infinite;font-weight:600;font-size:20px;color:#9a9ea8;letter-spacing:-.02em}
+@keyframes m{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;padding:56px 0}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats b{display:block;font-size:clamp(34px,5vw,54px);letter-spacing:-.04em;line-height:1}
+.h2{font-size:clamp(32px,5vw,56px);max-width:18ch;margin:10px 0 16px}
+.lead{color:var(--mute);font-size:18px;max-width:56ch;margin:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+@media(max-width:800px){.three{grid-template-columns:1fr}}
+.cell{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--soft)}
+.cell h3{font-size:21px;margin:8px 0}
+.cell p{margin:0;color:var(--mute);font-size:15.5px}
+.row{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;margin-top:76px}
+.row:nth-of-type(even) .copy{order:2}
+@media(max-width:860px){.row{grid-template-columns:1fr;gap:26px}.row:nth-of-type(even) .copy{order:0}}
+.row h3{font-size:clamp(26px,3.4vw,38px);margin:10px 0 12px}
+.row p{color:var(--mute);margin:0 0 14px}
+.viz{border:1px solid var(--line);border-radius:22px;padding:26px;background-color:#fff;background-image:radial-gradient(#d9d9dd 1px,transparent 1.2px);background-size:14px 14px;display:grid;gap:10px;transform-style:preserve-3d;transition:transform .15s ease-out}
+.pill{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:14.5px;box-shadow:0 10px 24px -18px rgba(0,0,0,.4)}
+.pill i{font:500 11px "IBM Plex Mono",monospace;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.pill i.ok{color:#0a8a5b}.pill i.ok::before{content:"● "}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:40px}
+@media(max-width:860px){.grid6{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid6{grid-template-columns:1fr}}
+.uc{padding:30px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s}
+.uc:hover{background:var(--soft)}
+.uc h3{font-size:19px;margin:0 0 8px;letter-spacing:-.02em}
+.uc p{margin:0;color:var(--mute);font-size:15px}
+.dark{background:var(--ink);color:#fff;border-radius:28px;margin:0 3vw;position:relative;overflow:hidden}
+.dark .wrap{position:relative;z-index:1}
+.dark .mono{color:#9a9ea8}
+.dark .lead{color:#b7bac2}
+.burst{position:absolute;right:-90px;top:-90px;width:420px;height:420px;opacity:.18;background:repeating-conic-gradient(#fff 0 3deg,transparent 3deg 15deg);border-radius:50%;animation:spin 60s linear infinite;mask:radial-gradient(circle,#000 0 60%,transparent 61%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tech{display:grid;grid-template-columns:repeat(2,1fr);gap:36px;margin-top:48px}
+@media(max-width:760px){.tech{grid-template-columns:1fr}}
+.tech h3{font-size:22px;margin:0 0 8px;letter-spacing:-.02em}
+.tech p{margin:0;color:#b7bac2;font-size:15.5px}
+.pj{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px}
+@media(max-width:860px){.pj{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:22px;padding:30px;transform-style:preserve-3d;transition:transform .15s ease-out}
+.card h3{font-size:26px;margin:8px 0 10px}
+.card p{margin:0 0 14px;color:var(--mute)}
+.card ul{margin:0 0 14px;padding-left:18px;font-size:15px;color:#333}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:500}
+details{border-top:1px solid var(--line);padding-top:12px;margin:0 0 14px}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+.cs{font-size:14.5px;color:#333;margin-top:10px}
+.cs b{display:block;margin:12px 0 2px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.flow i{font-style:normal;color:var(--mute)}
+.flow .chip{background:#fff;border-color:var(--ink)}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+@media(max-width:900px){.story{grid-template-columns:1fr}}
+.st{border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.st .big{font-size:56px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.st h3{font-size:21px}
+.st ul{margin:0;padding-left:18px;font-size:14.5px;color:#333}
+.st li{margin-bottom:4px}
+.cta{text-align:center}
+.cta .h2{margin-inline:auto;max-width:14ch}
+.cta .lead{margin:0 auto 28px}
+.form{display:flex;gap:10px;max-width:560px;margin:0 auto 14px;flex-wrap:wrap}
+.form input{flex:1;min-width:220px;padding:13px 18px;border-radius:999px;border:1px solid #cfd0d6;font:inherit}
+.form input:focus{outline:2px solid var(--ink);border-color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:46px 0 30px;margin-top:40px;font-size:14.5px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
+.fg a{display:block;text-decoration:none;color:var(--mute);margin-top:6px}
+.fg a:hover{color:var(--ink)}
+.fg p{color:var(--mute);margin:8px 0 0;max-width:30ch}
+.copy2{margin-top:30px;color:var(--mute);font-size:13px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+@media print{.bar,nav,#stage,.form{display:none}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.marq div,.burst,.tabs button.on::after{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Open to entry-level Java developer roles <a href="#contact">Hire me</a></div>
+<nav><div class="wrap"><a class="logo" href="#top">Venkatesh/</a>
+<div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#technology">Approach</a></div>
+<a class="btn" href="#contact">Contact me</a></div></nav>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Build software that holds up in production.</h1>
+      <p>I’m Venkatesh, a Java full-stack developer from Madurai. Spring Boot, React and AWS, from hospital systems to cloud-deployed apps.</p>
+      <a class="btn" href="#contact">Book a chat</a> <a class="btn o" href="#work">See my work</a>
+    </div>
+    <div id="stage" aria-label="3D model of an application stack">
+      <div class="legend" id="legend"><button data-i="3">React UI</button><button data-i="2">Spring Boot API</button><button data-i="1">MySQL</button><button data-i="0">AWS</button></div>
+      <div class="hint mono">Drag to rotate</div>
+    </div>
+  </div>
+
+  <div class="flip" id="flip">
+    <div class="tabs" id="tabs"><button class="on">Food ordering</button><button>E-commerce</button><button>Hospital system</button></div>
+    <div class="steps" id="steps"></div>
+  </div>
+
+  <div class="marq" aria-hidden="true"><div><span>Java</span><span>Spring Boot</span><span>Spring MVC</span><span>Spring Data JPA</span><span>Hibernate</span><span>React</span><span>MySQL</span><span>AWS</span><span>REST APIs</span><span>JWT</span><span>Java</span><span>Spring Boot</span><span>Spring MVC</span><span>Spring Data JPA</span><span>Hibernate</span><span>React</span><span>MySQL</span><span>AWS</span><span>REST APIs</span><span>JWT</span></div></div>
+
+  <div class="stats rv">
+    <div><b data-n="1.5" data-s="+">0</b><span class="mono">Years in software</span></div>
+    <div><b data-n="3">0</b><span class="mono">Roles held</span></div>
+    <div><b data-n="2">0</b><span class="mono">Full-stack apps on AWS</span></div>
+    <div><b data-n="100" data-s="+">0</b><span class="mono">LeetCode problems</span></div>
+    <div><b data-n="82" data-s="%">0</b><span class="mono">MCA score</span></div>
+  </div>
+</div>
+
+<section id="work"><div class="wrap">
+  <span class="mono">How I work</span>
+  <h2 class="h2 rv">Good software starts with the unglamorous parts.</h2>
+  <p class="lead rv">Clean APIs, careful database design and real security. That’s what keeps an app working after the demo.</p>
+  <div class="three rv">
+    <div class="cell"><span class="mono">01</span><h3>Clean REST APIs</h3><p>Clear endpoints, layered code and mapping tools like ModelMapper and Lombok so teams can read and extend it.</p></div>
+    <div class="cell"><span class="mono">02</span><h3>Secure by default</h3><p>JWT authentication and role-based access with Spring Security, on every project I ship.</p></div>
+    <div class="cell"><span class="mono">03</span><h3>Deployed, not just built</h3><p>Frontend on S3, backend on EC2, database on RDS. Running in the cloud, not only on my laptop.</p></div>
+  </div>
+
+  <div class="row rv"><div class="copy"><span class="mono">Hospital software</span><h3>Modules clinics rely on every day.</h3><p>At Mocdoc I built parts of a hospital management system with Java, Spring Boot and MySQL, from patient registration to lab reports and pharmacy.</p><p>I tuned queries for large healthcare datasets and handled production support for critical modules.</p></div>
+    <div class="viz"><div class="pill">Patient registration<i class="ok">Live</i></div><div class="pill">Doctor scheduling<i class="ok">Live</i></div><div class="pill">Lab reports<i class="ok">Live</i></div><div class="pill">Pharmacy management<i class="ok">Live</i></div></div></div>
+
+  <div class="row rv"><div class="copy"><span class="mono">Backend APIs</span><h3>Task and project tracking, end to end.</h3><p>At Sprintsq I built Spring Boot APIs for project creation, task assignment and status tracking, with Spring Data JPA, MySQL and role-based access control.</p><p>I worked directly with frontend developers so the integration just worked.</p></div>
+    <div class="viz"><div class="pill">POST /projects<i>Create</i></div><div class="pill">PUT /tasks/assign<i>Assign</i></div><div class="pill">PATCH /tasks/status<i>Track</i></div><div class="pill">Role: admin, member<i class="ok">Secured</i></div></div></div>
+
+  <div class="row rv"><div class="copy"><span class="mono">Full-stack</span><h3>From database to deployed UI.</h3><p>Two full-stack apps, a food ordering platform and an e-commerce store, built with React, Spring Boot and MySQL, with Stripe payments and AWS storage.</p></div>
+    <div class="viz"><div class="pill">React frontend<i>S3</i></div><div class="pill">Spring Boot backend<i>EC2</i></div><div class="pill">MySQL database<i>RDS</i></div><div class="pill">Stripe checkout<i class="ok">Connected</i></div></div></div>
+
+  <div class="row rv"><div class="copy"><span class="mono">Teaching</span><h3>I explain code as well as I write it.</h3><p>As a technical trainer at Saveetha Engineering College, I teach C, Java and Python, plus DSA and problem-solving, through hands-on sessions and mini-projects.</p></div>
+    <div class="viz"><div class="pill">Programming fundamentals<i>C, Java, Python</i></div><div class="pill">Object-oriented programming<i>OOP</i></div><div class="pill">Data structures and algorithms<i>DSA</i></div><div class="pill">Practical tests and assignments<i class="ok">Weekly</i></div></div></div>
+</div></section>
+
+<section id="skills" style="padding-top:20px"><div class="wrap">
+  <span class="mono">Skills</span>
+  <h2 class="h2 rv">One developer across the whole stack.</h2>
+  <div class="grid6 rv">
+    <div class="uc"><h3>Spring Boot APIs</h3><p>Spring MVC, Spring Data JPA and Hibernate for production-ready services.</p></div>
+    <div class="uc"><h3>Database design</h3><p>MySQL schemas, CRUD and optimized queries for large datasets.</p></div>
+    <div class="uc"><h3>Authentication</h3><p>JWT, Spring Security and role-based authorization.</p></div>
+    <div class="uc"><h3>Cloud deployment</h3><p>AWS S3, EC2 and RDS for scalable hosting and file storage.</p></div>
+    <div class="uc"><h3>Frontend integration</h3><p>React, HTML, CSS, JavaScript and Bootstrap on the client side.</p></div>
+    <div class="uc"><h3>Problem solving</h3><p>Data structures and algorithms, with 100+ LeetCode problems solved.</p></div>
+  </div>
+</div></section>
+
+<section id="technology" class="dark"><div class="burst"></div><div class="wrap">
+  <span class="mono">Approach</span>
+  <h2 class="h2 rv">Ship it. Secure it. Make it easy to change.</h2>
+  <p class="lead rv">Every project follows the same habits, so the code stays readable when the requirements change.</p>
+  <div class="tech rv">
+    <div><h3>Layered, clean architecture</h3><p>Controllers, services and repositories kept separate, so features can grow without rewrites.</p></div>
+    <div><h3>Security from day one</h3><p>Authentication and role checks are designed in at the start, never bolted on later.</p></div>
+    <div><h3>Built with the team</h3><p>I work closely with frontend developers, QA and product to deliver friendly, reliable features.</p></div>
+    <div><h3>Debug, test, optimize</h3><p>Bug fixing, testing and performance tuning are part of finishing the job.</p></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <span class="mono">Projects</span>
+  <h2 class="h2 rv">Real apps, built and deployed.</h2>
+  <div class="pj">
+    <article class="card rv"><span class="mono">Case study 01</span><h3>Food Ordering Application</h3>
+      <p>A full-stack ordering platform with payments and email updates, hosted entirely on AWS.</p>
+      <ul><li>JWT auth and role-based access with Spring Security</li><li>Stripe payment gateway for secure transactions</li><li>S3 file storage and order emails via Spring Mail</li></ul>
+      <details><summary>Read the case study</summary><div class="cs"><b>Problem</b>Customers need to browse food, pay online and get order updates, while admins manage the catalog.<b>Architecture</b><div class="flow"><span class="chip">React on S3</span><i>→</i><span class="chip">Spring Boot on EC2</span><i>→</i><span class="chip">MySQL on RDS</span></div><b>Result</b>A scalable, deployed app with secure payments and automatic notifications.</div></details>
+      <div class="chips"><span class="chip">Spring Boot</span><span class="chip">React</span><span class="chip">MySQL</span><span class="chip">AWS</span><span class="chip">Stripe</span></div></article>
+    <article class="card rv"><span class="mono">Case study 02</span><h3>E-Commerce Web Application</h3>
+      <p>A secure online store with product and category management, order tracking and user accounts.</p>
+      <ul><li>JWT authentication and role-based authorization</li><li>REST APIs consumed by a responsive React UI</li><li>Product images stored in AWS S3</li></ul>
+      <details><summary>Read the case study</summary><div class="cs"><b>Problem</b>Shoppers need a fast, secure store, and admins need simple product and order tools.<b>Architecture</b><div class="flow"><span class="chip">React UI</span><i>→</i><span class="chip">Spring MVC + Security</span><i>→</i><span class="chip">Spring Data JPA</span><i>→</i><span class="chip">MySQL</span></div><b>Result</b>A working full-stack store that is easy to extend with new features.</div></details>
+      <div class="chips"><span class="chip">Spring MVC</span><span class="chip">Spring Data JPA</span><span class="chip">React</span><span class="chip">MySQL</span></div></article>
+  </div>
+</div></section>
+
+<section id="experience" style="padding-top:20px"><div class="wrap">
+  <span class="mono">Experience</span>
+  <h2 class="h2 rv">Where I’ve worked.</h2>
+  <div class="story">
+    <div class="st rv"><span class="mono">Softlearn · Saveetha Engineering College</span><div class="big">Now</div><h3>Technical Trainer</h3><span class="mono">Apr 2026 – Present · Chennai</span>
+      <ul><li>Teach C, Java and Python to college students</li><li>Run coding sessions, tests and mini-projects</li><li>Prepare lesson plans and assessments</li></ul></div>
+    <div class="st rv"><span class="mono">Sprintsq</span><div class="big">6 mo</div><h3>Software Engineer</h3><span class="mono">Oct 2023 – Apr 2024 · Remote</span>
+      <ul><li>Built Spring Boot REST APIs for tasks and projects</li><li>Designed MySQL tables with Spring Data JPA</li><li>Added authentication and role-based access</li></ul></div>
+    <div class="st rv"><span class="mono">Mocdoc</span><div class="big">8 mo</div><h3>Software Engineer</h3><span class="mono">Oct 2022 – Jun 2023 · Chennai</span>
+      <ul><li>Built hospital management modules in Spring Boot</li><li>Optimized queries for high-volume patient data</li><li>Bootstrap dashboards and production support</li></ul></div>
+  </div>
+  <div class="three rv" style="margin-top:20px">
+    <div class="cell"><span class="mono">2019 – 2022</span><h3>MCA, Computer Application</h3><p>KLN College of Engineering, Madurai · 82.08%</p></div>
+    <div class="cell"><span class="mono">2015 – 2018</span><h3>B.Sc., Electronics and Communication</h3><p>Sourashtra College of Arts and Science, Madurai</p></div>
+    <div class="cell"><span class="mono">Certification</span><h3>Java with DSA</h3><p>Coding Ninjas: recursion, dynamic programming and OOP in Java</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="cta"><div class="wrap">
+  <span class="mono">Contact</span>
+  <h2 class="h2 rv">Let’s build something reliable.</h2>
+  <p class="lead">I’m open to entry-level developer roles. Send me a note and I’ll reply quickly.</p>
+  <div class="form"><input id="msg" type="text" placeholder="What would you like to talk about?" aria-label="Your message"><button class="btn" id="send" type="button">Send email</button></div>
+  <span class="mono">letstalkvenky@gmail.com · +91 90801 36034</span>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="fg">
+  <div><b>Venkatesh Babu T G</b><p>Java full-stack developer. Spring Boot, React and AWS.</p></div>
+  <div><span class="mono">Portfolio</span><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div>
+  <div><span class="mono">Contact</span><a href="mailto:letstalkvenky@gmail.com">Email</a><a href="tel:+919080136034">Phone</a></div>
+  <div><span class="mono">Location</span><a href="#top" style="pointer-events:none">Madurai, Tamil Nadu, India</a><a href="#" onclick="window.print();return false">Save CV as PDF</a></div>
+</div><div class="copy2">© 2026 Venkatesh Babu T G. All rights reserved.</div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  // 3D stack
+  var stage=document.getElementById('stage');
+  try{
+    var r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    r.setPixelRatio(Math.min(devicePixelRatio,2));stage.insertBefore(r.domElement,stage.firstChild);
+    var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(6.5,4.2,7.5);cam.lookAt(0,.2,0);
+    s.add(new THREE.AmbientLight(0xffffff,.8));var d=new THREE.DirectionalLight(0xffffff,.7);d.position.set(4,8,5);s.add(d);
+    var tint=[0xececee,0xe2e2e5,0xd7d7db,0xf7f7f8],g=new THREE.Group();s.add(g);var plates=[];
+    for(var i=0;i<4;i++){
+      var geo=new THREE.BoxGeometry(3.4,.16,2.4);
+      var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:tint[i],roughness:.6}));
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:i===3?0xf26522:0x0b0b0c})));
+      m.position.y=i*.85-1.3;m.userData={base:m.position.y,lift:0};g.add(m);plates.push(m);
+    }
+    var pk=[],sph=new THREE.SphereGeometry(.07,16,16);
+    for(var k=0;k<10;k++){var p=new THREE.Mesh(sph,new THREE.MeshBasicMaterial({color:k%2?0xf26522:0x0b0b0c}));
+      p.userData={x:(Math.random()-.5)*2.6,z:(Math.random()-.5)*1.7,t:Math.random(),v:.15+Math.random()*.25};g.add(p);pk.push(p)}
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(2.7,.015,8,120),new THREE.MeshBasicMaterial({color:0xc9c9ce}));
+    ring.rotation.x=Math.PI/2;ring.position.y=-1.9;g.add(ring);
+    var tx=0,ty=0,drag=false,lx=0,rot=.5,hov=-1,still=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=0;
+    function size(){var w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+    size();addEventListener('resize',size);
+    stage.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;stage.style.cursor='grabbing'});
+    addEventListener('pointerup',function(){drag=false;stage.style.cursor='grab'});
+    addEventListener('pointermove',function(e){if(drag){rot+=(e.clientX-lx)*.01;lx=e.clientX}
+      var b=stage.getBoundingClientRect();tx=((e.clientX-b.left)/b.width-.5);ty=((e.clientY-b.top)/b.height-.5)});
+    document.querySelectorAll('#legend button').forEach(function(b){var i=+b.dataset.i;
+      b.addEventListener('mouseenter',function(){hov=i});b.addEventListener('mouseleave',function(){hov=-1});
+      b.addEventListener('focus',function(){hov=i});b.addEventListener('blur',function(){hov=-1})});
+    function tick(t){requestAnimationFrame(tick);var dt=(t-t0)/1000;t0=t;
+      if(!drag&&!still)rot+=.004;g.rotation.y+=(rot-g.rotation.y)*.08;
+      g.rotation.x+=((ty*.3)-g.rotation.x)*.05;g.rotation.z+=((-tx*.15)-g.rotation.z)*.05;
+      plates.forEach(function(p,i){p.userData.lift+=((hov===i?.5:0)-p.userData.lift)*.12;p.position.y=p.userData.base+p.userData.lift});
+      pk.forEach(function(p){var u=p.userData;if(!still)u.t=(u.t+u.v*dt)%1;p.position.set(u.x,-1.3+u.t*2.55+.1,u.z)});
+      r.render(s,cam)}
+    requestAnimationFrame(tick);
+  }catch(e){stage.style.background='#f6f6f7';stage.style.borderRadius='20px'}
+
+  // tab flow
+  var data=[
+    [["Step 1","Browse the catalog","React UI loads food items through REST APIs."],["Step 2","Secure checkout","JWT login, role checks and Stripe payment."],["Step 3","Order confirmed","Stored in MySQL, with an email update via Spring Mail."]],
+    [["Step 1","Manage products","Admins add products and categories."],["Step 2","Shop and order","Customers order with JWT-secured access."],["Step 3","Track the order","Status updates, with images served from AWS S3."]],
+    [["Step 1","Register the patient","Spring Boot module stores the record in MySQL."],["Step 2","Schedule and bill","Appointments and billing APIs keep workflows moving."],["Step 3","Lab and pharmacy","Reports and prescriptions reach hospital staff."]]];
+  var tabs=document.querySelectorAll('#tabs button'),box=document.getElementById('steps'),cur=0,timer;
+  function show(i){cur=i;tabs.forEach(function(b,j){b.classList.remove('on');void b.offsetWidth;if(j===i)b.classList.add('on')});
+    box.innerHTML=data[i].map(function(x,k){return '<div class="step" style="animation-delay:'+(k*.35)+'s"><span class="mono">'+x[0]+'</span><b>'+x[1]+'</b><span class="t">'+x[2]+'</span></div>'}).join('');
+    clearTimeout(timer);timer=setTimeout(function(){show((cur+1)%3)},6000)}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){show(i)})});show(0);
+
+  // reveal and count-up
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');
+    e.target.querySelectorAll('[data-n]').forEach(function(n){var to=+n.dataset.n,sfx=n.dataset.s||'',t=0,dec=to%1?1:0;
+      var iv=setInterval(function(){t+=.04;var v=to*Math.min(1,t);n.textContent=v.toFixed(dec)+(t>=1?sfx:'');if(t>=1)clearInterval(iv)},30)});
+    io.unobserve(e.target)}})},{threshold:.15}):null;
+  document.querySelectorAll('.rv').forEach(function(el){if(io)io.observe(el);else{el.classList.add('in');el.querySelectorAll('[data-n]').forEach(function(n){n.textContent=n.dataset.n+(n.dataset.s||'')})}});
+
+  // 3D tilt
+  document.querySelectorAll('.card,.viz').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+      c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)'});
+    c.addEventListener('pointerleave',function(){c.style.transform=''})});
+
+  // contact
+  document.getElementById('send').addEventListener('click',function(){var m=document.getElementById('msg').value;
+    location.href='mailto:letstalkvenky@gmail.com?subject='+encodeURIComponent('Portfolio enquiry')+'&body='+encodeURIComponent(m)});
+})();
+</script>
+</body>
+</html>
